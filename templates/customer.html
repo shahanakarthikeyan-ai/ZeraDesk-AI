@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZeraDesk AI | Customer Account</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/customer.css') }}">
+</head>
+<body>
+<main class="shell">
+  <a class="back" href="/">← Back to support chat</a>
+  <section class="card">
+    <div class="brand">Z<span>era</span>Desk AI</div>
+    <h1>Your support profile</h1>
+    <p class="sub">Create an account or sign in to receive support personalized with the details you choose to share.</p>
+    <div id="notice" class="notice"></div>
+    <div id="auth">
+      <div class="tabs"><button id="registerTab" class="selected">Create account</button><button id="loginTab">Sign in</button></div>
+      <form id="registerForm">
+        <label>Full name<input name="full_name" required autocomplete="name"></label>
+        <label>Mobile number<input name="phone" required inputmode="tel" pattern="[0-9+() -]{8,18}" placeholder="+91..." autocomplete="tel"></label>
+        <label>Password (minimum 10 characters)<input name="password" type="password" minlength="10" required autocomplete="new-password"></label>
+        <label>Telecom provider (optional)<input name="provider" placeholder="e.g. Jio, Airtel, Vi"></label>
+        <label>Plan name (optional)<input name="plan_name" placeholder="Enter the plan you currently use"></label>
+        <label>Plan price in ₹ (optional)<input name="plan_price" type="number" min="0" step="0.01"></label>
+        <label>Plan validity date (optional)<input name="validity_date" type="date"></label>
+        <label>Data allowance in GB (optional)<input name="data_allowance_gb" type="number" min="0" step="0.1"></label>
+        <label>Current support issue / notes (optional)<textarea name="support_notes" rows="3" placeholder="Describe your current problem"></textarea></label>
+        <label class="consent"><input type="checkbox" name="consent" required> I consent to storing these details to provide personalized support. I understand they are user-provided and not verified by my telecom operator.</label>
+        <button class="primary">Create account</button>
+      </form>
+      <form id="loginForm" class="hidden">
+        <label>Mobile number<input name="phone" required autocomplete="tel"></label>
+        <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="primary">Sign in</button>
+      </form>
+    </div>
+    <section id="profile" class="hidden">
+      <div class="profileHead"><div><h2 id="welcome"></h2><p class="sub">Signed in account</p></div><button id="logout" class="secondary">Sign out</button></div>
+      <div class="warning">Profile details below are supplied by you. This application is not connected to a telecom operator's private CRM and does not independently verify your plan or usage.</div>
+      <form id="profileForm">
+        <label>Full name<input name="full_name" required></label>
+        <label>Mobile number<input name="phone" disabled></label>
+        <label>Telecom provider<input name="provider"></label>
+        <label>Plan name<input name="plan_name"></label>
+        <label>Plan price in ₹<input name="plan_price" type="number" min="0" step="0.01"></label>
+        <label>Plan validity date<input name="validity_date" type="date"></label>
+        <label>Data allowance in GB<input name="data_allowance_gb" type="number" min="0" step="0.1"></label>
+        <label>Support notes<textarea name="support_notes" rows="3"></textarea></label>
+        <button class="primary">Save profile</button>
+      </form>
+      <a class="primary linkbtn" href="/">Start personalized support chat →</a>
+    </section>
+    <p class="foot">Security: use HTTPS in production. This version uses password authentication; it does not send or verify SMS OTPs.</p>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+</body></html>

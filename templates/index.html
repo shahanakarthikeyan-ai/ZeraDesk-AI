@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeraDesk AI | TeleAssist</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="app" id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">Z</div>
+
+            <div class="brand-copy">
+                <div class="brand-name">ZeraDesk AI</div>
+                <div class="brand-sub">TeleAssist · Agentic Support</div>
+            </div>
+
+            <button class="sidebar-toggle"
+                    id="sidebar-toggle"
+                    type="button"
+                    title="Collapse sidebar"
+                    aria-label="Collapse sidebar">
+                <span>‹</span>
+            </button>
+        </div>
+
+        <div class="llm-status {{ 'on' if llm_configured else 'off' }}">
+            <span class="dot"></span>
+            <span class="status-copy">
+                {% if llm_configured %}
+                    Live LLM ({{ llm_provider }}) connected
+                {% else %}
+                    Offline mode — retrieval + templates
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Agents online</div>
+
+            <ul class="agent-list">
+                <li><span class="agent-dot billing"></span><span>Supervisor</span></li>
+                <li><span class="agent-dot billing"></span><span>Billing Agent</span></li>
+                <li><span class="agent-dot technical"></span><span>Technical Agent</span></li>
+                <li><span class="agent-dot account"></span><span>Account Agent</span></li>
+                <li><span class="agent-dot complaint"></span><span>Complaint Agent</span></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section grow">
+            <div class="sidebar-title">Live tickets</div>
+
+            <div id="ticket-list" class="ticket-list">
+                <div class="empty-hint">No tickets yet</div>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Session metrics</div>
+
+            <div id="stats-box" class="stats-box">
+                <div class="stat">
+                    <span id="stat-arr">—</span>
+                    <label>Autonomous %</label>
+                </div>
+
+                <div class="stat">
+                    <span id="stat-tickets">—</span>
+                    <label>Tickets</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="footer-dot"></span>
+            AI support workspace
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CHAT -->
+    <main class="chat-main">
+
+        <header class="chat-header">
+
+            <div class="header-left">
+
+                <button id="mobile-menu"
+                        class="mobile-menu"
+                        type="button"
+                        aria-label="Open sidebar">
+                    ☰
+                </button>
+
+                <div>
+                    <div class="eyebrow">YOUR INTELLIGENT ASSISTANT</div>
+                    <h1>Customer Support</h1>
+                    <p>How can we make your day easier?</p>
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+                <a class="pill-btn" href="/customer" style="text-decoration:none">
+                    My account
+                </a>
+
+                <button id="lang-toggle" class="pill-btn" type="button">
+                    EN
+                </button>
+
+                <button id="voice-out-toggle"
+                        class="pill-btn active"
+                        type="button"
+                        title="Toggle spoken replies">
+                    🔊
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- CHAT CONTENT -->
+        <section class="chat-workspace">
+
+            <div id="messages" class="messages">
+
+                <div class="welcome-screen">
+
+                    <div class="welcome-icon">
+                        <span>Z</span>
+                        <div class="welcome-orbit"></div>
+                    </div>
+
+                    <div class="welcome-label">
+                        <span class="welcome-dot"></span>
+                        YOUR AI SUPPORT ASSISTANT
+                    </div>
+
+                    <h2>
+                        Hello! How can I<br>
+                        <span>help you today?</span>
+                    </h2>
+
+                    <p>
+                        I'm ZeraDesk AI. Get instant help with your
+                        telecom services, billing, network and account.
+                    </p>
+
+                    <div class="welcome-features">
+                        <span>✦ Smart AI</span>
+                        <span>✦ English & Tamil</span>
+                        <span>✦ Voice enabled</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- QUICK SUGGESTIONS -->
+            <div class="suggestion-area">
+                <div class="suggestion-heading">QUICK SUGGESTIONS</div>
+
+                <div class="suggestions" id="suggestions">
+                    <button class="chip" type="button">
+                        What's my balance?
+                    </button>
+
+                    <button class="chip" type="button">
+                        I have no network signal
+                    </button>
+
+                    <button class="chip" type="button">
+                        How do I port my number?
+                    </button>
+
+                    <button class="chip" type="button">
+                        எனது இருப்பு என்ன?
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CHAT INPUT -->
+        <footer class="chat-footer">
+
+            <div class="input-container">
+
+                <button type="button"
+                        id="mic-btn"
+                        class="icon-btn"
+                        title="Speak your query"
+                        aria-label="Start voice input">
+
+                    <svg viewBox="0 0 24 24" width="21" height="21">
+                        <path fill="currentColor"
+                              d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/>
+                    </svg>
+                </button>
+
+                <input
+                    id="chat-input"
+                    type="text"
+                    placeholder="Message ZeraDesk AI..."
+                    autocomplete="off"
+                    aria-label="Type your message"
+                >
+
+                <!-- IMPORTANT: Direct JavaScript button -->
+                <button type="button"
+                        id="send-btn"
+                        class="send-btn">
+                    Send <span>↗</span>
+                </button>
+
+            </div>
+
+            <div class="input-caption" id="voice-status">
+                <span class="caption-dot"></span>
+                Your AI assistant is ready to help.
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Chat JavaScript -->
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+
+</body>
+</html>
