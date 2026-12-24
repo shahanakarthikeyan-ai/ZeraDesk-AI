@@ -153,3 +153,11 @@ Artificial Intelligence & Data Science | AI/ML & Generative AI
 ---
 
 *Developed as an AI-powered conversational support solution exploring multi-agent systems, intelligent routing, and practical Generative AI applications.*
+
+## Screenshots
+
+### Dashboard
+![ZeraDesk AI Dashboard](Dashboard.png)
+
+### Chat Interaction
+![ZeraDesk AI Chat Interaction](Chat%20Interaction.png)
