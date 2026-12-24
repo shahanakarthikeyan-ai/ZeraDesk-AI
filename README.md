@@ -1,163 +1,263 @@
 # ZeraDesk AI
+
 ### Intelligent Multilingual Telecom Customer Support Assistant
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-00C853?style=for-the-badge&logo=render&logoColor=white)](https://zeradesk-ai.onrender.com/)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/shahanakarthikeyan-ai/ZeraDesk-AI)
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-Backend-black?style=flat&logo=flask)
-![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_AI-1C3C3C?style=flat)
-![License](https://img.shields.io/badge/Status-Active_Project-blue?style=flat)
+\<p align="center">   \<a href="[https://zeradesk-ai.onrender.com/](https://zeradesk-ai.onrender.com/)">     \<img src="[https://img.shields.io/badge/LIVE%20DEMO-Open%20Application-00C853?style=for-the-badge&logo=render&logoColor=white](https://img.shields.io/badge/LIVE%20DEMO-Open%20Application-00C853?style=for-the-badge\&logo=render\&logoColor=white)" alt="Live Demo"/>   \</a>   \<a href="[https://github.com/shahanakarthikeyan-ai/ZeraDesk-AI](https://github.com/shahanakarthikeyan-ai/ZeraDesk-AI)">     \<img src="[https://img.shields.io/badge/GITHUB-View%20Repository-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GITHUB-View%20Repository-181717?style=for-the-badge\&logo=github)" alt="GitHub"/>   \</a> \</p>
 
-ZeraDesk AI is an intelligent, multilingual telecom customer support system designed to automate customer interactions through a multi-agent architecture. It routes customer queries to specialized AI agents, retrieves relevant information, and generates contextual responses through a centralized conversational interface.
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Flask-Backend-black?style=flat&logo=flask](https://img.shields.io/badge/Flask-Backend-black?style=flat\&logo=flask)" />   \<img src="[https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C?style=flat](https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C?style=flat)" />   \<img src="[https://img.shields.io/badge/RAG-Information%20Retrieval-7B61FF?style=flat](https://img.shields.io/badge/RAG-Information%20Retrieval-7B61FF?style=flat)" />   \<img src="[https://img.shields.io/badge/SQLite-Database-003B57?style=flat&logo=sqlite](https://img.shields.io/badge/SQLite-Database-003B57?style=flat\&logo=sqlite)" />   \<img src="[https://img.shields.io/badge/Deployment-Render-46E3B7?style=flat&logo=render](https://img.shields.io/badge/Deployment-Render-46E3B7?style=flat\&logo=render)" /> \</p>
 
-**Live Application:** https://zeradesk-ai.onrender.com/
+ZeraDesk AI is an AI-powered telecom customer support application designed to make customer interactions more efficient through intelligent query routing, specialized support agents, retrieval-based responses, sentiment analysis, and automated support ticket generation.
+
+The application supports **English and Tamil** interactions and provides a centralized conversational interface for common telecom support requests.
+
+---
+
+## Live Application
+
+**Try ZeraDesk AI:** [https://zeradesk-ai.onrender.com/](https://zeradesk-ai.onrender.com/)
+
+Explore the application through the live deployment.
 
 ---
 
 ## Overview
 
-Traditional telecom support systems often rely on manual routing and repetitive workflows. ZeraDesk AI addresses these challenges through an agent-based architecture that categorizes incoming requests and delegates them to specialized agents.
+Traditional telecom customer support systems often involve repetitive queries, manual request classification, and delays in routing customer issues.
 
-The system supports customer queries across multiple service domains, with a supervisor agent coordinating the interaction flow.
+ZeraDesk AI addresses these challenges using a modular multi-agent architecture. A Supervisor Agent analyzes incoming customer messages and routes them to the appropriate specialized support agent.
+
+The application combines conversational AI, knowledge retrieval, customer profile management, sentiment analysis, and support ticket handling in one web-based system.
 
 ## Key Features
 
-- **Multi-Agent Architecture:** Dedicated agents for different telecom support operations.
-- **Intelligent Query Routing:** Supervisor agent identifies the appropriate support category.
-- **Multilingual Support:** Designed to handle customer interactions across languages.
-- **Contextual Responses:** Retrieval-based information access and response generation.
-- **Conversational Interface:** Interactive web-based customer support experience.
-- **Voice Integration:** Supports voice-related interaction components.
-- **Modular Design:** Independent agent components for easier maintenance and extension.
+- **Multi-Agent Architecture:** Specialized agents handle billing, technical, account, and complaint-related requests.
+- **Intelligent Query Routing:** A Supervisor Agent identifies customer intent and directs requests to the appropriate agent.
+- **Bilingual Interaction:** Supports customer conversations in English and Tamil.
+- **Retrieval-Augmented Responses:** Retrieves relevant information from a telecom knowledge base.
+- **Sentiment Analysis:** Analyzes customer sentiment and identifies conversations that may require escalation.
+- **Automated Ticket Generation:** Creates support tickets when requests require additional assistance or retrieval confidence is low.
+- **Customer Portal:** Includes customer registration, login, and profile management.
+- **Conversation History:** Maintains conversation records for session-based interactions.
+- **Dashboard Analytics:** Provides ticket and support activity statistics.
+- **Voice Interaction:** Includes browser-based speech interaction components.
 
-## Agent Architecture
+## Multi-Agent Architecture
 
-| Agent | Responsibility |
-|---|---|
-| Supervisor Agent | Analyzes and routes incoming queries |
-| Billing Agent | Handles billing and payment-related queries |
-| Technical Agent | Assists with technical issues |
-| Account Agent | Handles account-related requests |
-| Complaint Agent | Processes customer complaints |
+| Agent            | Responsibility                                                  |
+| ---------------- | --------------------------------------------------------------- |
+| Supervisor Agent | Analyzes customer queries and routes requests                   |
+| Billing Agent    | Handles billing, recharge, payment, and plan-related queries    |
+| Technical Agent  | Assists with network, connectivity, and troubleshooting queries |
+| Account Agent    | Handles account and customer profile-related requests           |
+| Complaint Agent  | Processes complaints and identifies escalation requirements     |
 
-## Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Backend | Flask |
-| Agent Orchestration | LangGraph |
-| AI Framework | LangChain |
-| Machine Learning | Scikit-learn |
-| Real-time Communication | Flask-SocketIO |
-| Environment Management | Python Dotenv |
-| Frontend | Web-based interface |
+The Supervisor Agent coordinates the workflow and ensures that customer requests are processed by the relevant specialized agent.
 
 ## System Workflow
 
 1. Customer submits a query through the web interface.
-2. The Supervisor Agent analyzes the incoming request.
-3. The query is routed to the relevant specialized agent.
-4. The selected agent processes the request using available retrieval and response-generation components.
-5. The response is returned to the customer through the conversational interface.
+2. The Supervisor Agent analyzes the query and identifies the language and intent.
+3. Sentiment analysis evaluates the customer's message.
+4. The request is routed to the appropriate specialized agent.
+5. The agent retrieves relevant information from the knowledge base.
+6. The system generates a contextual response using the configured LLM provider or fallback response mechanism.
+7. Support tickets are created when escalation or additional assistance is required.
+8. Conversation details are stored for session-based history and monitoring.
+
+## Technology Stack
+
+| Category                | Technologies                |
+| ----------------------- | --------------------------- |
+| Programming Language    | Python                      |
+| Backend Framework       | Flask                       |
+| Agent Orchestration     | LangGraph                   |
+| Machine Learning        | Scikit-learn                |
+| Retrieval System        | RAG, TF-IDF-based retrieval |
+| LLM Integration         | Groq, OpenAI, Anthropic     |
+| Database                | SQLite                      |
+| Real-Time Communication | Flask-SocketIO              |
+| Environment Management  | Python Dotenv               |
+| Frontend                | HTML, CSS, JavaScript       |
+| Deployment              | Render                      |
+
+## Project Structure
+
+```text
+ZeraDesk-AI/
+│
+├── agents/
+│   ├── graph.py
+│   ├── tools.py
+│   └── llm_client.py
+│
+├── database/
+│   ├── db.py
+│   └── customer_db.py
+│
+├── rag/
+│   ├── retriever.py
+│   └── faq_data.json
+│
+├── sentiment/
+│   └── analyzer.py
+│
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── templates/
+│
+├── screenshots/
+│
+├── .env.example
+├── .gitignore
+├── app.py
+├── run.py
+├── requirements.txt
+└── README.md
+```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.10 or later
 - Git
 - pip
 
-### Installation
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/shahanakarthikeyan-ai/ZeraDesk-AI.git
+```
 
+### 2. Navigate to the project directory
+
+```bash
 cd ZeraDesk-AI
+```
 
+### 3. Create a virtual environment
+
+```bash
 python -m venv venv
 ```
 
-Activate the virtual environment.
+### 4. Activate the virtual environment
 
-**Windows:**
+**Windows**
+
 ```bash
 venv\Scripts\activate
 ```
 
-**Linux / macOS:**
+**Linux / macOS**
+
 ```bash
 source venv/bin/activate
 ```
 
-Install dependencies:
+### 5. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Environment Variables
+### 6. Configure environment variables
 
-Create a `.env` file in the project root and configure the variables required by your selected LLM provider.
+Create a `.env` file in the project root.
+
+Example configuration:
 
 ```env
-FLASK_SECRET_KEY=your_secret_key
+FLASK_SECRET_KEY=your_secure_secret_key
+
+LLM_PROVIDER=groq
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Do not commit API keys or secret credentials to GitHub.
+Supported LLM providers:
 
-### Run the Application
+- Groq
+- OpenAI
+- Anthropic
 
-Use the startup command corresponding to your project's actual entry point:
+Configure the provider and its corresponding API key. The application can also run without an LLM API key using its retrieval and fallback response mechanisms.
+
+**Security:** Never commit `.env` files, API keys, or secret credentials to GitHub.
+
+### 7. Run the application
 
 ```bash
-python app.py
+python run.py
 ```
 
-Open the local application in your browser using the address displayed in the terminal.
+Open your browser:
 
-## Live Deployment
+```text
+http://localhost:5000
+```
 
-ZeraDesk AI is deployed on Render.
+## Deployment
 
-**Try the application:** https://zeradesk-ai.onrender.com/
+ZeraDesk AI is deployed using Render.
 
-The deployed application may use offline retrieval and template-based responses when an external LLM provider is not configured.
+**Live URL:** [https://zeradesk-ai.onrender.com/](https://zeradesk-ai.onrender.com/)
 
-## Project Highlights
+Deployment configuration:
 
-- Multi-agent orchestration for telecom customer support.
-- Modular architecture for domain-specific query handling.
-- Integration of conversational AI and retrieval-based processing.
-- Deployment of a Python-based web application.
+| Setting       | Value                             |
+| ------------- | --------------------------------- |
+| Runtime       | Python 3                          |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `gunicorn app:app`                |
+| Branch        | `main`                            |
+
+For hosted LLM responses, configure the required provider and API key in the deployment environment variables.
+
+When an external LLM provider is not configured or unavailable, the application can fall back to its retrieval-based and template response mechanisms.
+
+## Screenshots
+
+### Application Dashboard
+
+
+
+### Customer Chat Interaction
+
+
+
+## Important Implementation Notes
+
+- This project is a demonstration of an AI-assisted telecom support workflow.
+- It is not connected to live telecom operator billing, recharge, payment, or network diagnostic systems.
+- Customer profile details are user-provided and are not independently verified against telecom operator databases.
+- Customer registration does not verify phone ownership through OTP.
+- Live operator actions require authorized external API integrations.
 
 ## Future Enhancements
 
-- Expanded multilingual language support.
-- Improved conversational memory.
-- Enhanced knowledge-base retrieval.
-- Additional telecom service integrations.
-- Advanced analytics and customer interaction monitoring.
+- Integration with authorized telecom operator APIs.
+- Advanced multilingual embedding models.
+- Enhanced conversational memory.
+- Improved sentiment classification.
+- Real-time telecom service monitoring.
+- Expanded analytics and reporting.
+- Production-grade authentication and verification.
 
 ## Author
 
 **Shahana Karthikeyan**
 
-Artificial Intelligence & Data Science | AI/ML & Generative AI
+Artificial Intelligence & Data Science
+AI/ML | Generative AI | Multi-Agent Systems
 
-- GitHub: https://github.com/shahanakarthikeyan-ai
-- LinkedIn: https://linkedin.com/in/shahana-k-7ba7aa2b6
+- **GitHub:** [https://github.com/shahanakarthikeyan-ai](https://github.com/shahanakarthikeyan-ai)
+- **LinkedIn:** [https://linkedin.com/in/shahana-k-7ba7aa2b6](https://linkedin.com/in/shahana-k-7ba7aa2b6)
 
 ---
 
-*Developed as an AI-powered conversational support solution exploring multi-agent systems, intelligent routing, and practical Generative AI applications.*
-
-## Screenshots
-
-### Dashboard
-![ZeraDesk AI Dashboard](Dashboard.png)
-
-### Chat Interaction
-![ZeraDesk AI Chat Interaction](Chat%20Interaction.png)
+\<p align="center">
+&#x20; \<strong>ZeraDesk AI — Smarter Conversations. Better Customer Support.\</strong>
+\</p>
